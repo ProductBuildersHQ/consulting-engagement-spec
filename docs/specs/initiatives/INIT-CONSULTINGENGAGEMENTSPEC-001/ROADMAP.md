@@ -59,7 +59,7 @@
 ## Phase 2 — Signable and Signed PDFs
 
 **Theme:** A PDF readers can sign, tied to a frozen, hashed version of the agreement and verifiable afterwards
-**Status:** Planned — 0 of 6 items completed
+**Status:** In progress — 1 of 6 items completed
 
 - [ ] `RMI-CONSULTINGENGAGEMENTSPEC-010` PDF export with AcroForm signature fields, one per signature block
   - Type: capability · Status: planned
@@ -86,8 +86,8 @@
   - Depends on: `RMI-CONSULTINGENGAGEMENTSPEC-012`, `RMI-CONSULTINGENGAGEMENTSPEC-013`
   - Satisfies: PRD-FR-405, TRD-071
   - Acceptance: verify passes for an untouched signed PDF and fails when the source agreement or frozen PDF changes
-- [ ] `RMI-CONSULTINGENGAGEMENTSPEC-032` Fill-in signature blocks: the signer writes in their name and title
-  - Type: capability · Status: planned
+- [x] `RMI-CONSULTINGENGAGEMENTSPEC-032` Fill-in signature blocks: the signer writes in their name and title
+  - Type: capability · Status: completed
   - Depends on: `RMI-CONSULTINGENGAGEMENTSPEC-031`
   - Satisfies: PRD-FR-604, TRD-053
   - Acceptance: a block with a party only renders blank signature, name, title, and date lines; lint warns while a draft and errors once agreed or signed

@@ -9,6 +9,38 @@
   ],
   "releases": [
     {
+      "version": "v0.3.0",
+      "date": "2026-11-24",
+      "highlights": [
+        {
+          "description": "Fill-in signature blocks: a block that names only its party prints blank signature, name, title, and date lines for the signer to fill in"
+        }
+      ],
+      "added": [
+        {
+          "description": "A signature block with neither `signer` nor `capacity` renders a blank title line as well as a blank name line"
+        }
+      ],
+      "changed": [
+        {
+          "description": "`unnamed-signer` warns about a block with no signer and no capacity while the agreement is a draft, instead of reporting an error; it is still an error once signed or agreed"
+        }
+      ],
+      "tests": [
+        {
+          "description": "Lint severities and rendering for fill-in signature blocks"
+        }
+      ],
+      "documentation": [
+        {
+          "description": "The PRD, TRD, and roadmap specify fill-in signature blocks"
+        },
+        {
+          "description": "v0.3.0 release notes"
+        }
+      ]
+    },
+    {
       "version": "v0.2.0",
       "date": "2026-11-21",
       "highlights": [
