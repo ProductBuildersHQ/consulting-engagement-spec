@@ -148,7 +148,10 @@ change order.
   signature block can state the capacity in which the signer signs, such as
   a board representative. A form often lists its signers by capacity before
   everyone is named, so a block may give a capacity and leave the signer to
-  be named; the document then prints a blank name line.
+  be named; the document then prints a blank name line. A block may also
+  give neither, as on a general-purpose form such as a mutual
+  non-disclosure agreement, and the signer writes in their name and
+  title.
 - **PRD-FR-605** An outline, a separate document, lists sections with their
   own headings and order, each drawn from named parts of an agreement. The
   same agreement renders in any outline. The full layout and a one-page
