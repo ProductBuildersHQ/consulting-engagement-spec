@@ -730,8 +730,11 @@ func (w *writer) signatures(sigs []engagement.Signature) {
 			name = signatureLine // a signer not yet named, filled in by hand
 		}
 		lines = append(lines, "Name: "+name)
-		if title := cmp.Or(s.Capacity, person.Title, person.Role); title != "" {
+		switch title := cmp.Or(s.Capacity, person.Title, person.Role); {
+		case title != "":
 			lines = append(lines, "Title: "+title)
+		case s.Signer == "":
+			lines = append(lines, "Title: "+signatureLine) // written in by the signer
 		}
 		if s.SignedDate == "" {
 			lines = append(lines, "Date: "+dateLine)

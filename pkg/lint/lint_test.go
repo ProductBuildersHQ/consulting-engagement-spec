@@ -130,7 +130,7 @@ func TestUnnamedSigner(t *testing.T) {
 		sev    Severity
 	}{
 		{"draft", func(*engagement.Agreement) {}, Warning},
-		{"no capacity", func(a *engagement.Agreement) { a.Signatures[1].Capacity = "" }, Error},
+		{"no capacity", func(a *engagement.Agreement) { a.Signatures[1].Capacity = "" }, Warning},
 		{"signed", func(a *engagement.Agreement) { a.Signatures[1].SignedDate = "2026-03-01" }, Error},
 		{"agreed", func(a *engagement.Agreement) { a.Status = engagement.StatusAgreed; a.OpenQuestions = nil }, Error},
 	}

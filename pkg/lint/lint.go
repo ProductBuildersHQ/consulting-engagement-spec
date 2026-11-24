@@ -276,19 +276,24 @@ func (l *linter) references() {
 	}
 }
 
-// unnamedSigner checks a signature block with no signer. Naming the signer
-// can wait while the agreement is a draft, as long as the block says in what
-// capacity they sign.
+// unnamedSigner checks a signature block with no signer. While the
+// agreement is a draft the signer can write in their name, and their title
+// too when the block gives no capacity; once it is signed or agreed, the
+// source should name them.
 func (l *linter) unnamedSigner(base string, s engagement.Signature) {
+	who := "the signer for " + s.Party
+	if s.Capacity != "" {
+		who = "the " + s.Capacity
+	}
 	switch {
-	case s.Capacity == "":
-		l.add(Error, RuleUnnamedSigner, base+"/signer", "no signer and no capacity; name the signer, or the capacity they sign in")
 	case s.SignedDate != "":
-		l.add(Error, RuleUnnamedSigner, base+"/signer", "signed, but the %s is not named", s.Capacity)
+		l.add(Error, RuleUnnamedSigner, base+"/signer", "signed, but %s is not named", who)
 	case l.a.Status == engagement.StatusAgreed:
-		l.add(Error, RuleUnnamedSigner, base+"/signer", "status is agreed but the %s is not named", s.Capacity)
+		l.add(Error, RuleUnnamedSigner, base+"/signer", "status is agreed but %s is not named", who)
+	case s.Capacity == "":
+		l.add(Warning, RuleUnnamedSigner, base+"/signer", "%s writes in their name and title", who)
 	default:
-		l.add(Warning, RuleUnnamedSigner, base+"/signer", "the %s is not named yet", s.Capacity)
+		l.add(Warning, RuleUnnamedSigner, base+"/signer", "%s is not named yet", who)
 	}
 }
 
@@ -423,7 +428,7 @@ func (l *linter) lifecycle() {
 	}
 	for i, s := range a.Signatures {
 		if s.SignedDate == "" {
-			l.add(Warning, RuleAgreedUnsigned, fmt.Sprintf("signatures/%d", i), "status is agreed but %s has not signed", cmp.Or(s.Signer, s.Capacity))
+			l.add(Warning, RuleAgreedUnsigned, fmt.Sprintf("signatures/%d", i), "status is agreed but %s has not signed", cmp.Or(s.Signer, s.Capacity, "the signer for "+s.Party))
 		}
 	}
 }
