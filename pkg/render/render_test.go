@@ -172,6 +172,16 @@ func TestUnnamedSigner(t *testing.T) {
 	}
 }
 
+func TestFillInSigner(t *testing.T) {
+	a := load(t)
+	a.Signatures = append(a.Signatures, engagement.Signature{Party: "riverbend"})
+	s := render(t, a, Options{Flavor: FlavorGFM})
+	want := "**For Riverbend Food Network, Inc.**\n\nSignature: " + signatureLine + "\\\nName: " + signatureLine + "\\\nTitle: " + signatureLine + "\\\nDate: " + dateLine
+	if !strings.Contains(s, want) {
+		t.Errorf("missing the fill-in block %q", want)
+	}
+}
+
 func TestOutlineGolden(t *testing.T) {
 	a := load(t)
 	wp, err := engagementio.LoadOutline(testfixture.WorkPlan())

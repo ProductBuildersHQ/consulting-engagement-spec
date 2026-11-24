@@ -131,6 +131,15 @@ func TestUnnamedSigner(t *testing.T) {
 	}{
 		{"draft", func(*engagement.Agreement) {}, Warning},
 		{"no capacity", func(a *engagement.Agreement) { a.Signatures[1].Capacity = "" }, Warning},
+		{"no capacity, signed", func(a *engagement.Agreement) {
+			a.Signatures[1].Capacity = ""
+			a.Signatures[1].SignedDate = "2026-03-01"
+		}, Error},
+		{"no capacity, agreed", func(a *engagement.Agreement) {
+			a.Signatures[1].Capacity = ""
+			a.Status = engagement.StatusAgreed
+			a.OpenQuestions = nil
+		}, Error},
 		{"signed", func(a *engagement.Agreement) { a.Signatures[1].SignedDate = "2026-03-01" }, Error},
 		{"agreed", func(a *engagement.Agreement) { a.Status = engagement.StatusAgreed; a.OpenQuestions = nil }, Error},
 	}
